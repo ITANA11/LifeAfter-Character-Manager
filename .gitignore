@@ -9,9 +9,6 @@ dist/
 *.pkg
 *.exe
 
-# OCR 模型权重（体积较大，不随仓库分发，见 README）
-models/
-
 # 本地调试/日志文件
 pyprobe_xyz.txt
 *.log

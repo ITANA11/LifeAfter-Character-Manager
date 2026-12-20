@@ -77,17 +77,19 @@ pip install pywebview onnxruntime opencv-python numpy Pillow pyautogui pygetwind
 
 > 说明：`easyocr`、`torch` 为旧版兜底引擎，体积较大，非必需；`rapidocr_onnxruntime` 缺失时会自动降级到系统 `winocr`。
 
-### 准备 OCR 模型
+### 关于 OCR 模型
 
-本仓库未包含 `models/` 目录（权重文件体积较大）。运行前请手动准备并放到项目根目录的 `models/` 下：
+OCR 所需模型已随仓库包含在 `models/` 目录中（约 131MB），源码直接运行 `python 1.0.0.10.1.py` 即可使用，无需额外下载：
 
 | 文件 | 说明 |
 | --- | --- |
-| `models/ch_PP-OCRv5_rec_mobile.onnx` | PP-OCRv5 中文识别模型（rapidocr 使用） |
-| `models/ppocr_keys_v1.txt` | 字典文件 |
+| `models/ch_PP-OCRv5_rec_mobile.onnx` | PP-OCRv5 中文识别模型（rapidocr 使用，必需） |
+| `models/ppocr_keys_v1.txt` | 字典文件（必需） |
 | `models/craft_mlt_25k.pth` | 文本检测模型（easyocr 兜底用，可选） |
 | `models/zh_sim_g2.pth` | 中文识别模型（easyocr 兜底用，可选） |
 | `models/english.pth` | 英文识别模型（easyocr 兜底用，可选） |
+
+> 若手动使用 PyInstaller 打包，请保持 `models/` 位于项目根目录（`1.0.0.10.1.spec` 会自动收集推理所需文件）。
 
 ### 启动
 
