@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>角色状态管理器</title>
+<link rel="stylesheet" href="style.css">
+<script>
+// 启动前尽早应用主题，避免亮色闪屏
+(function () {
+  try {
+    var p = localStorage.getItem("theme_pref") || "auto";
+    var e;
+    if (p === "dark" || p === "light") e = p;
+    else if (p === "custom") e = localStorage.getItem("theme_base") || "light";
+    else e = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", e);
+  } catch (err) {}
+})();
+</script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">R</div>
+      <div class="brand-text">
+        <strong>角色状态管理器</strong>
+        <span id="brand-version">1.0.0.10.11</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav"></nav>
+
+    <div class="sidebar-bottom">
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="toolbar">
+      <div class="toolbar-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+            <path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9.5 14.2-4.2-4.2 1.4-1.4 4.2 4.2a1 1 0 0 1-1.4 1.4z" fill="currentColor"/>
+          </svg>
+          <input id="search-input" type="search" placeholder="搜索角色 / 服务器 / 备注">
+          <datalist id="flow-role-options"></datalist>
+        </div>
+        <button class="btn primary" id="btn-refresh">刷新</button>
+        <div class="spacer"></div>
+        <span class="counts" id="counts"></span>
+      </div>
+
+      <div class="toolbar-row toolbar-actions">
+        <button class="btn" id="btn-import">导入在线角色</button>
+        <button class="btn" data-legacy="fetch_gold">获取金条数据</button>
+        <button class="btn" data-legacy="fetch_weekly">获取周积分数据</button>
+        <button class="btn" data-legacy="coordinate">框选区域</button>
+        <button class="btn" data-legacy="export_all_gold">导出所有服务器金条</button>
+        <button class="btn danger" id="btn-reset-weekly">清空周常</button>
+        <div class="spacer"></div>
+        <button class="btn ghost" onclick="App.openGameDownload()">游戏下载</button>
+        <button class="btn ghost" data-legacy="free_scan">免扫码下载</button>
+        <button class="btn ghost" id="btn-version">版本更换</button>
+        <button class="btn ghost" id="btn-tutorial">教程</button>
+      </div>
+    </header>
+
+    <div class="stage">
+      <div class="stage-head" id="stage-head" hidden></div>
+      <div class="stage-body">
+        <section class="content" id="content">
+          <div class="loading">正在加载…</div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="statusbar">
+      <span class="status-item"><i class="dot blue"></i><span id="sb-login">卡好回归: -</span></span>
+      <span class="status-item"><i class="dot green"></i><span id="sb-sprout">萌芽到期: -</span></span>
+      <span class="status-item today"><span id="sb-today">今日上线: -</span></span>
+      <span class="status-spacer"></span>
+      <span class="status-item signature">by：<a href="#" onclick="App.openUrl('https://v.douyin.com/XMV53QbzyqY/'); return false;">幽灵~小依</a></span>
+    </footer>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<div id="modal-mask" class="modal-mask hidden">
+  <div class="modal">
+    <h3 id="modal-title">提示</h3>
+    <div id="modal-body"></div>
+    <div class="modal-actions" id="modal-actions"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

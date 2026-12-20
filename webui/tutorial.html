@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使用教程</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 4px 8px 24px;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    color: #1f2937; background: #fff; line-height: 1.75; font-size: 14px;
+  }
+  h1 { font-size: 20px; margin: 14px 0 10px; }
+  h2 {
+    font-size: 16px; margin: 22px 0 10px; padding-left: 10px;
+    border-left: 4px solid #3b82f6; color: #1d4ed8;
+  }
+  h3 { font-size: 14.5px; margin: 16px 0 8px; color: #334155; }
+  p { margin: 6px 0; color: #374151; }
+  .shot { margin: 10px 0; text-align: center; }
+  .shot img {
+    max-width: 100%; height: auto; border-radius: 6px;
+    border: 1px solid #e5e7eb; box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  }
+</style>
+</head>
+<body>
+<article class="doc">
+<h2>前言</h2>
+<p>本程序最初是在25年四月为了能够方便查看角色下线时间并做好卡回归的决策而制作的，到七月时，因为出现了金条管家这类的记账程序，在半年后，有人反馈原金条管家出现了无法读取汉字的bug，以及无法查看角色当前的周积分，于是根据金条管家的扫描器部分，与我原本的状态查看器合并，形成了当前集合了金条管家功能的角色管理器。</p>
+<h2>如何使用：</h2>
+<h2>角色操作</h2>
+<h3>如何创建（导入角色）</h3>
+<p>在打开程序或打开角色管理后，点击导入在线角色</p>
+<p class="shot"><img src="{{ASSET_BASE}}image1.png" alt=""></p>
+<p>先点击1，然后点击2确认（如果你是一组号批量操作，选择添加到组）</p>
+<p class="shot"><img src="{{ASSET_BASE}}image4.png" alt=""></p>
+<p>（注：如果遇到合区等重命名的情况，那就点击覆盖角色）</p>
+<h2>如何查看卡回归</h2>
+<p>角色导入后，默认为无状态，如果想卡回归：</p>
+<p>打开角色管理</p>
+<p class="shot"><img src="{{ASSET_BASE}}image5.png" alt=""></p>
+<p class="shot"><img src="{{ASSET_BASE}}image6.png" alt=""><img src="{{ASSET_BASE}}image7.png" alt=""></p>
+<p>选择状态模式</p>
+<p class="shot"><img src="{{ASSET_BASE}}image8.png" alt=""></p>
+<p>如果导入这个角色时候已经进入了某个状态几天，则可以调节</p>
+<p class="shot"><img src="{{ASSET_BASE}}image10.png" alt=""></p>
+<h2>金条（周积分）操作</h2>
+<p class="shot"><img src="{{ASSET_BASE}}image13.png" alt=""></p>
+<p class="shot"><img src="{{ASSET_BASE}}image14.png" alt=""></p>
+<p>打开坐标测量工具</p>
+<p>（需要任意一个角色在前台）打开角色的背包</p>
+<p class="shot"><img src="{{ASSET_BASE}}image15.png" alt=""></p>
+<p>回到坐标工具点击金条区域的刷新位置，如何再点击全屏（不用管判定，有bug）</p>
+<p class="shot"><img src="{{ASSET_BASE}}image16.png" alt=""></p>
+<p>框选箭头指向位置（不要超过灰色范围）然后点击确认（在这个窗口的正下方）</p>
+<p class="shot"><img src="{{ASSET_BASE}}image16.png" alt=""></p>
+<p>（这个建议在周积分部署完成后进行）回到主界面，点击获取金条数据（需要保持在场所有角色的背包在打开状态）这样就可以识别在电脑上已经在线的所有角色的金条数据了</p>
+<p class="shot"><img src="{{ASSET_BASE}}image17.png" alt=""></p>
+<p class="shot"><img src="{{ASSET_BASE}}image18.png" alt=""></p>
+<h2>（周积分）操作</h2>
+<p>打开坐标测量工具</p>
+<p class="shot"><img src="{{ASSET_BASE}}image13.png" alt=""></p>
+<p class="shot"><img src="{{ASSET_BASE}}image14.png" alt=""></p>
+<p>点击角色的日程——本周目标——野外生存</p>
+<p class="shot"><img src="{{ASSET_BASE}}image19.png" alt=""></p>
+<p>回到坐标工具点击周积分区域的刷新位置，如何再点击全屏（不用管判定，有bug）</p>
+<p class="shot"><img src="{{ASSET_BASE}}image20.png" alt=""></p>
+<p>框选箭头指向位置（周积分位置正下方）然后点击确认（在这个窗口的正下方）</p>
+<p class="shot"><img src="{{ASSET_BASE}}image21.png" alt=""></p>
+<p class="shot"><img src="{{ASSET_BASE}}image22.png" alt=""></p>
+<p>（这个建议金条部署完成后进行）回到主界面，点击获取周积分数据（需要保持在场所有角日程的区域行动/野外生存打开）这样就可以识别在电脑上已经在线的所有角色的周积分数据了</p>
+<h2>常见问题：</h2>
+<p>为什么扫描的时候会卡住</p>
+<p>（1）角色名可能存在带有“[\\/*?:&quot;&lt;&gt;|] ”的字符，建议更改名字</p>
+</article>
+</body>
+</html>

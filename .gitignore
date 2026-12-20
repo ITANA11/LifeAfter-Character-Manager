@@ -1,0 +1,20 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.pyo
+
+# PyInstaller 打包产物
+build/
+dist/
+*.pkg
+*.exe
+
+# OCR 模型权重（体积较大，不随仓库分发，见 README）
+models/
+
+# 本地调试/日志文件
+pyprobe_xyz.txt
+*.log
+
+# 第三方参考源码压缩包（非本项目产物，不随仓库分发）
+LifeAfterImageClicker-source.zip
